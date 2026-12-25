@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokkai Mondai 55+ N2 - 問題II Trung văn (Bài 5–8)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { border: 1.5px solid var(--pink-border); background: var(--pink-soft); color: var(--pink-dark); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.18s; }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn { border: none; border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); transition: all 0.2s; }
+    .tab-btn.active { background: var(--pink-dark); color: #fff; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28); }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .passage-card { background: #fff9fb; border: 1.5px solid var(--pink-border); border-left: 6px solid var(--pink-dark); border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+    .passage-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; background: var(--pink-dark); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .source-text { font-size: 13px; color: var(--text-sub); font-style: italic; }
+
+    .paragraph-block { margin-bottom: 14px; }
+    .paragraph-block:last-child { margin-bottom: 0; }
+    .jp-text { font-size: var(--reading-size); line-height: 1.9; color: #24191c; }
+    .jp-text u { text-decoration: none; border-bottom: 2.5px solid var(--pink-dark); padding-bottom: 1px; font-weight: 700; color: #b0305a; }
+
+    .vi-trans { display: none; margin-top: 8px; padding: 10px 14px; background: #fff0f4; border-radius: 10px; font-size: calc(var(--reading-size) - 2.5px); line-height: 1.6; color: #5d3e48; border-left: 3px solid var(--pink-mid); }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #e7bdcc; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+    .question-card { background: #fff; border: 1.5px solid #f0d7e0; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-title { font-size: calc(var(--reading-size) - 1px); font-weight: 800; color: var(--pink-dark); margin-bottom: 4px; }
+    .q-vi { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: none; }
+    .q-vi.show { display: block; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ebd0da; background: #fff; font-size: calc(var(--reading-size) - 2px); line-height: 1.5; color: var(--text-main); cursor: pointer; transition: all 0.18s; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-num { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink-dark); background: #fff6f9; transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box { display: none; margin-top: 10px; padding: 10px 14px; background: #fff9fb; border-left: 3px solid var(--pink-dark); border-radius: 8px; font-size: 14.5px; line-height: 1.6; color: #4b363d; }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toggle-btn { flex: 1; min-width: 170px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid var(--pink-border); transition: all 0.18s; }
+    .toggle-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel { display: none; background: #fff9fb; border: 1.5px dashed #e5b3c4; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--pink-dark); margin-bottom: 10px; }
+
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.vocab-table th, table.vocab-table td { padding: 9px 10px; border-bottom: 1px solid #f2d5df; text-align: left; }
+    table.vocab-table th { background: #ffe9f0; color: var(--pink-dark); font-weight: 800; }
+    .hv-tag { font-size: 12px; font-weight: 700; color: var(--pink-dark); background: #fff0f4; padding: 2px 7px; border-radius: 6px; }
+
+    .footer-nav { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+    .nav-step-btn { border: none; background: var(--pink-dark); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen { display: none; text-align: center; padding: 40px 24px; background: #fff9fb; border: 1.5px solid var(--pink-border); border-radius: 22px; margin: 10px 0 18px; animation: fadeIn 0.35s ease; }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title { font-size: 26px; font-weight: 800; color: var(--pink-dark); margin-bottom: 12px; }
+    .finish-score { display: inline-block; font-size: 19px; font-weight: 800; color: var(--ok-text); background: var(--ok-bg); border: 1.5px solid var(--ok-border); padding: 8px 22px; border-radius: 999px; margin-bottom: 16px; }
+    .finish-msg { font-size: 16px; color: var(--text-sub); line-height: 1.7; margin-bottom: 24px; }
+    .finish-btn { border: none; background: var(--pink-dark); color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25); }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 N2読解問題55+ — 問題II 中文 (Trung văn)</div>
+        <div class="brand-sub">Bài 5–8 • 12 câu hỏi trắc nghiệm</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 12 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>問題II — Bài 5–8</strong> của sách <em>N2読解問題55+</em>!<br />
+        Tiếp tục sang các bài tiếp theo (<strong>Bài 9–12</strong>) nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 5,
+    "title": "問題5 (Bài 5)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 28–29)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "ノーベル平和賞受賞者のワンガリ・マータイさんは日本語の「もったいない」を世界語「mottainai」にしたいと提案している。しかしこの言葉が今一番必要なのは日本ではないかと思う。日本人は高度成長期の頃から物を大切にする「もったいない」という気持ちをなくしてしまった。大量消費による使い捨て文化が広まったのだ。例えば電気製品が壊れた場合日本では修理代が高いのでつい新しく買ってしまう。また豊かな時代に育った人々は衣類に穴があいたら直ぐに捨ててしまう。昔は家で古くなったタオルを使って雑巾を作っていたが、今は新しいタオルで作られた雑巾を買っている。以前は「もったいない」という言葉は物を大切にするといういいイメージだった。しかし豊かな時代に育った多くの若者にとっては「貧乏くさい」「けち」などという悪いイメージなのだ。",
+        "vi": "Người đoạt giải Nobel Hòa bình Wangari Maathai đề xuất muốn biến từ tiếng Nhật 'mottainai' thành từ ngữ quốc tế 'mottainai'. Thế nhưng tôi nghĩ nơi cần từ này nhất lúc này chẳng phải chính là Nhật Bản hay sao? Từ thời kỳ tăng trưởng kinh tế cao, người Nhật đã đánh mất tinh thần 'mottainai' — trân trọng đồ vật. Văn hóa dùng một lần rồi bỏ do tiêu dùng hàng loạt đã lan rộng. Ví dụ khi đồ điện hỏng, ở Nhật chi phí sửa chữa đắt nên người ta lỡ mua mới luôn. Ngoài ra những người lớn lên trong thời đại giàu có hễ quần áo rách lỗ là vứt ngay. Ngày xưa ở nhà người ta dùng khăn mặt cũ để may giẻ lau, còn bây giờ lại mua giẻ lau làm từ khăn mới. Trước đây từ 'mottainai' mang hình ảnh tốt đẹp là trân trọng đồ vật. Nhưng đối với nhiều bạn trẻ lớn lên trong thời đại sung túc thì nó lại mang hình ảnh xấu như 'bần tiện', 'keo kiệt'."
+      },
+      {
+        "jp": "ところで最近ほとんどのスーパーの袋が有料になった。もらわないと2円ほど安くしてくれるスーパーもある。けれども袋を持って来る若者はあまりいなかった。ところがおしゃれな買い物袋が売り出されるとすてきだと言ってそれを持ち歩く人が増えてきた。<u>①このことから</u>若者も格好が良い物なら受け入れることがわかった。日本の伝統的な文化である（注）風呂敷は何でも包める便利な物だ。デザインもいいので外国人にいつもほめられる。何とか風呂敷を使って「もったいない」精神を広められないものかと考えている。",
+        "vi": "Nhân tiện, gần đây hầu hết các siêu thị đều thu phí túi nilon. Cũng có siêu thị giảm khoảng 2 yên nếu không lấy túi. Thế nhưng không có nhiều bạn trẻ tự mang túi đi. Vậy mà khi những chiếc túi mua sắm thời trang được bán ra, nhiều người khen đẹp và bắt đầu mang theo bên mình. ① Từ việc này có thể thấy giới trẻ cũng sẽ đón nhận nếu đó là thứ đẹp đẽ, hợp thời trang. Khăn gói furoshiki (chú thích) — nét văn hóa truyền thống của Nhật — là vật dụng tiện lợi có thể gói bất cứ thứ gì. Thiết kế cũng đẹp nên luôn được người nước ngoài khen ngợi. Tôi đang nghĩ liệu có cách nào dùng furoshiki để lan tỏa tinh thần 'mottainai' hay không."
+      }
+    ],
+    "notes": [
+      "（注）風呂敷：物を包むのに用いる正方形の1枚の布 (khăn furoshiki: tấm vải hình vuông dùng để gói đồ)"
+    ],
+    "questions": [
+      {
+        "q": "問1 ①このことからのこのことは何を指すか。",
+        "q_vi": "Câu 1: 'このこと' trong ① 'từ việc này' chỉ điều gì?",
+        "options": [
+          "若者は年取った人より袋を持ってくることが少ないこと",
+          "おしゃれな買い物袋が売り出されたこと",
+          "若者が格好が良い物が好きなこと",
+          "おしゃれな買い物袋を持ち歩く人が増えたこと"
+        ],
+        "correctIndex": 3,
+        "explanation": "Chỉ thị từ <strong>「このこと」</strong> trỏ trực tiếp về câu ngay trước nó: <strong>「ところがおしゃれな買い物袋が売り出されるとすてきだと言ってそれを持ち歩く人が増えてきた。」</strong> (số người mang theo túi mua sắm thời trang đã tăng lên) → <strong>Đáp án 4 đúng.</strong>"
+      },
+      {
+        "q": "問2 「もったいない」という言葉について述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng về từ 'mottainai'?",
+        "options": [
+          "「もったいない」という言葉は日本では使われなくなった。",
+          "日本人は「もったいない」という気持ちを持たなくなってきた。",
+          "「もったいない」という言葉はマータイさんが作った。",
+          "豊かな時代に育った人には「もったいない」という言葉がわからない。"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đoạn 1 viết rõ: <strong>「日本人は高度成長期の頃から物を大切にする『もったいない』という気持ちをなくしてしまった。」</strong> → Người Nhật đã dần đánh mất tinh thần 'mottainai' (Đáp án 2)."
+      },
+      {
+        "q": "問3 著者は「もったいない」ということについてどう考えているか。",
+        "q_vi": "Câu 3: Tác giả nghĩ gì về 'mottainai'?",
+        "options": [
+          "「もったいない」という精神を広めたい。",
+          "「もったいない」という言葉を広めたい。",
+          "若者に「もったいない」の本当の意味を教えたい。",
+          "「もったいない」という言葉は今では「けち」と同じ意味になった。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Câu cuối bài khẳng định rõ mong muốn của tác giả: <strong>「何とか風呂敷を使って『もったいない』精神を広められないものかと考えている。」</strong> → Muốn lan tỏa tinh thần 'mottainai' (Đáp án 1)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "高度成長期",
+        "hira": "こうどせいちょうき",
+        "hv": "CAO ĐỘ THÀNH TRƯỞNG KỲ",
+        "meaning": "thời kỳ tăng trưởng kinh tế cao"
+      },
+      {
+        "word": "使い捨て",
+        "hira": "つかいすて",
+        "hv": "SỬ XẢ",
+        "meaning": "dùng một lần rồi bỏ"
+      },
+      {
+        "word": "雑巾",
+        "hira": "ぞうきん",
+        "hv": "TẠP CÂN",
+        "meaning": "giẻ lau"
+      },
+      {
+        "word": "貧乏くさい",
+        "hira": "びんぼうくさい",
+        "hv": "BẦN PHẠP",
+        "meaning": "bần tiện, nghèo nàn"
+      },
+      {
+        "word": "けち",
+        "hira": "けち",
+        "hv": "",
+        "meaning": "keo kiệt, ki bo"
+      },
+      {
+        "word": "有料",
+        "hira": "ゆうりょう",
+        "hv": "HỮU LIỆU",
+        "meaning": "có tính phí"
+      },
+      {
+        "word": "風呂敷",
+        "hira": "ふろしき",
+        "hv": "PHONG LỮ PHU",
+        "meaning": "khăn vuông gói đồ truyền thống"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "問題6 (Bài 6)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 30–31)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "地方にあるにもかかわらず労働条件がすごくいい優良企業がある。労働者の全員が正社員だということだけでも素晴らしいと思う。「年間140日前後の休日。残業はない。もし残業したら罰金。労働時間は1日7時間15分。年末年始休暇は2週間前後。育児休暇3年間。全額会社持ちの海外社員旅行。定年70歳で60歳以降も手当は減るが基本賃金は下がらない。営業（注）ノルマ無し」などである。こんな会社だから、海外からも見学者が絶えない。見学は1回3〜4時間かかり、案内する人も必要だ。だから1人2000円の料金を取っている。",
+        "vi": "Có một doanh nghiệp ưu tú dù ở địa phương nhưng điều kiện làm việc vô cùng tốt. Chỉ riêng việc toàn bộ người lao động đều là nhân viên chính thức thôi đã thấy tuyệt vời rồi. Chẳng hạn như: 'Khoảng 140 ngày nghỉ/năm. Không làm thêm giờ. Nếu làm thêm sẽ bị phạt tiền. Thời gian làm việc 7 giờ 15 phút/ngày. Nghỉ cuối năm và đầu năm khoảng 2 tuần. Nghỉ thai sản/nuôi con 3 năm. Du lịch công ty nước ngoài do công ty đài thọ toàn bộ. Nghỉ hưu ở tuổi 70, sau 60 tuổi tuy phụ cấp giảm nhưng lương cơ bản không giảm. Không áp chỉ tiêu doanh số (chú thích)'. Vì là công ty như thế nên khách tham quan từ cả nước ngoài cũng đến không ngớt. Mỗi lần tham quan mất 3~4 tiếng và cần người hướng dẫn, nên công ty thu phí 2.000 yên/người."
+      },
+      {
+        "jp": "特に素晴らしい技術があるわけではない。しかし利益を上げ続けている。なぜか。「常に考える」と言う方針の下、「改善提案制度」がうまく機能しているのだ。ただ提案するだけで500円もらえる。だから800人ほどの社員で年間13000件ほどの提案があるそうだ。会社は1年間に650万円ほど支出していることになる。経費を節約するために蛍光灯の1本1本に名前のカードが下がっている。責任を持たせるためだそうだ。これも誰かの提案だろう。この会社の製品はどこにでもあるような物だがちょっと他社のより使いやすいように工夫されている。だから当然価格を高くできる。提案制度が社員をやる気にさせ、会社の原動力になっている。",
+        "vi": "Không hẳn công ty có công nghệ gì đặc biệt xuất sắc, thế nhưng vẫn liên tục tạo ra lợi nhuận. Tại sao? Dưới phương châm 'luôn suy nghĩ', 'chế độ đề xuất cải tiến' đang vận hành rất hiệu quả. Chỉ cần đưa ra đề xuất thôi là được nhận 500 yên. Vì thế nghe nói với khoảng 800 nhân viên mà mỗi năm có tới khoảng 13.000 đề xuất. Tính ra công ty chi khoảng 6,5 triệu yên mỗi năm. Để tiết kiệm chi phí, trên từng bóng đèn huỳnh quang đều treo thẻ tên nhân viên — nghe nói là để nâng cao ý thức trách nhiệm. Đây hẳn cũng là đề xuất của ai đó. Sản phẩm của công ty vốn là những thứ đâu cũng có, nhưng được cải tiến chút ít cho dễ dùng hơn so với đối thủ. Vì vậy đương nhiên có thể bán giá cao hơn. Chế độ đề xuất đã tạo động lực cho nhân viên và trở thành sức mạnh cốt lõi của công ty."
+      }
+    ],
+    "notes": [
+      "（注）ノルマ：しなければならない仕事などの量 (chỉ tiêu, định mức công việc phải hoàn thành)"
+    ],
+    "questions": [
+      {
+        "q": "問1 この会社の労働条件はどれか。",
+        "q_vi": "Câu 1: Điều kiện làm việc nào sau đây đúng với công ty này?",
+        "options": [
+          "60歳の人と70歳の人の給料は同じである。",
+          "子どもが生まれると4年間会社に行かなくてもいい。",
+          "9時間働いた場合は罰金を払わなければならない。",
+          "海外旅行すると会社がお金を払ってくれる。"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đoạn 1 ghi rõ: <strong>「残業はない。もし残業したら罰金。労働時間は1日7時間15分。」</strong> → Làm 9 tiếng là có làm thêm giờ nên phải nộp phạt (Đáp án 3).<br/>• 1 sai: Sau 60 tuổi tuy lương cơ bản không giảm nhưng <em>phụ cấp giảm</em> (手当は減る).<br/>• 2 sai: Nghỉ nuôi con là 3 năm.<br/>• 4 sai: Chỉ là <em>du lịch công ty nước ngoài</em> (海外社員旅行), không phải du lịch cá nhân."
+      },
+      {
+        "q": "問2 この会社の提案制度について述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng về chế độ đề xuất của công ty này?",
+        "options": [
+          "年に1人平均20件以上の提案をしている。",
+          "製品の改善より経費の節約の提案のほうが多い。",
+          "どんな考えでも500円もらえるので数は多いがいい考えはない。",
+          "提案制度が社員のやる気を育ていい製品を生み出している。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Cuối đoạn 2 nêu rõ: <strong>「提案制度が社員をやる気にさせ、会社の原動力になっている。」</strong> và giúp sản phẩm dễ dùng hơn đối thủ → <strong>Đáp án 4 đúng.</strong> (Lưu ý 13.000 ÷ 800 ≈ 16,25 đề xuất/người, không phải trên 20.)"
+      },
+      {
+        "q": "問3 この会社について述べているのはどれか。",
+        "q_vi": "Câu 3: Câu nào nêu đúng về công ty này?",
+        "options": [
+          "普通はお金を払わなければ見学することができない。",
+          "見学者は少しでもいいがお金を寄付しなければならない。",
+          "海外の見学者からは2000円取っている。",
+          "どこにも負けない素晴らしい技術を所有している。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cuối đoạn 1 nêu: <strong>「見学は1回3〜4時間かかり、案内する人も必要だ。だから1人2000円の料金を取っている。」</strong> → Thông thường muốn tham quan phải trả phí (Đáp án 1)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "優良企業",
+        "hira": "ゆうりょうきぎょう",
+        "hv": "ƯU LƯƠNG XÍ NGHIỆP",
+        "meaning": "doanh nghiệp ưu tú, hàng đầu"
+      },
+      {
+        "word": "残業",
+        "hira": "ざんぎょう",
+        "hv": "TÀN NGHIỆP",
+        "meaning": "làm thêm giờ, tăng ca"
+      },
+      {
+        "word": "罰金",
+        "hira": "ばっきん",
+        "hv": "PHẠT KIM",
+        "meaning": "tiền phạt"
+      },
+      {
+        "word": "全額会社持ち",
+        "hira": "ぜんがくかいしゃもち",
+        "hv": "TOÀN NGẠCH HỘI XÃ",
+        "meaning": "công ty chi trả toàn bộ"
+      },
+      {
+        "word": "基本賃金",
+        "hira": "きほんちんぎん",
+        "hv": "CƠ BẢN NHẪM KIM",
+        "meaning": "lương cơ bản"
+      },
+      {
+        "word": "蛍光灯",
+        "hira": "けいこうとう",
+        "hv": "HUỲNH QUANG ĐĂNG",
+        "meaning": "đèn huỳnh quang"
+      },
+      {
+        "word": "原動力",
+        "hira": "げんどうりょく",
+        "hv": "NGUYÊN ĐỘNG LỰC",
+        "meaning": "động lực cốt lõi"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "問題7 (Bài 7)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 32–33)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "体を温める食べ物と冷やす食べ物がある。どちらがいいということではなく体のためには季節やバランスを考えて食べるのがいい。暑い国に住んでいる場合は体を冷やす食べ物が、寒い国に住んでいる場合は温める食べ物が必要だ。しかし病気を抱えているときはほとんど体を温めたほうがいいようだ。",
+        "vi": "Có những thực phẩm làm ấm cơ thể và những thực phẩm làm mát/lạnh cơ thể. Không phải loại nào tốt hơn loại nào, mà vì sức khỏe ta nên ăn cân bằng và phù hợp theo mùa. Nếu sống ở nước nóng thì cần thực phẩm làm mát, sống ở nước lạnh thì cần thực phẩm làm ấm. Tuy nhiên khi đang mắc bệnh thì hầu hết đều nên làm ấm cơ thể."
+      },
+      {
+        "jp": "基本的には暖かい地方で採れる食物は体を冷やし、寒い地方の食物は温める効果がある。採れる季節も同様だ。果物や（注）葉物は地上で作られるから冷やし、タマネギ、ジャガイモのように地下で作られる物は温める。ただしリンゴ、サクランボ、ブドウ、プルーンなどは寒い地方で生まれたので体を冷やすのではなく温める。特にリンゴは「医者いらず」と言われるほど体にいい食べ物だが、体を冷やさないこともその理由の1つのようだ。水分が少なく硬い物は、柔らかい物より体を温める。塩分が多い物や辛い物も体を温める。全ての食べ物が区分されるのではなく、私たちが主食としている米、トウモロコシ、麦、大豆はどちらにも入らないそうだ。",
+        "vi": "Về cơ bản, thực phẩm thu hoạch ở vùng ấm áp giúp làm mát cơ thể, còn ở vùng lạnh có tác dụng làm ấm. Mùa thu hoạch cũng tương tự. Trái cây và rau ăn lá (chú thích) mọc trên mặt đất nên làm mát, còn hành tây, khoai tây mọc dưới đất thì làm ấm. Tuy nhiên táo, anh đào, nho, mận khô... vốn xuất phát từ vùng lạnh nên không làm mát mà làm ấm cơ thể. Đặc biệt táo tốt đến mức được gọi là 'không cần bác sĩ', và việc không làm lạnh cơ thể cũng là một lý do. Thực phẩm ít nước và cứng làm ấm hơn loại mềm. Thực phẩm nhiều muối và cay cũng làm ấm. Không phải mọi thực phẩm đều phân loại được; những lương thực chính như gạo, ngô, lúa mạch, đậu nành không thuộc nhóm nào cả."
+      },
+      {
+        "jp": "昔は季節の物やその地方で採れた物を食べていたから、どれが体を温めるとか冷やすとか気にしなくてもよかった。今は1年中トマトやキュウリが食べられる時代だ。だから健康維持のために食べ物が体を温めるか冷やすかを知っておく必要がある。",
+        "vi": "Ngày xưa người ta ăn đồ theo mùa và sản vật địa phương nên không cần để ý xem món nào làm ấm hay làm mát cơ thể. Nay là thời đại có thể ăn cà chua hay dưa chuột quanh năm. Vì vậy để duy trì sức khỏe, chúng ta cần biết thực phẩm làm ấm hay làm mát cơ thể."
+      }
+    ],
+    "notes": [
+      "（注）葉物：ほうれん草などのように葉を食べる野菜 (rau ăn lá như cải bó xôi...)"
+    ],
+    "questions": [
+      {
+        "q": "問1 食べ物をどう食べたらいいか。",
+        "q_vi": "Câu 1: Nên ăn thực phẩm như thế nào?",
+        "options": [
+          "いつも体を温める食べ物を食べる。",
+          "暑い地方の人は体を冷やす物だけ食べる。",
+          "季節やバランスを考えて食べる。",
+          "温める物と冷やす物を同時に食べる。"
+        ],
+        "correctIndex": 2,
+        "explanation": "Đoạn 1 nêu rõ: <strong>「どちらがいいということではなく体のためには季節やバランスを考えて食べるのがいい。」</strong> → Ăn có cân nhắc mùa vụ và sự cân bằng (Đáp án 3)."
+      },
+      {
+        "q": "問2 食べ物の分け方で正しいのはどれか。",
+        "q_vi": "Câu 2: Cách phân loại thực phẩm nào sau đây là đúng?",
+        "options": [
+          "土の中で育つ物はほとんど体を温める。",
+          "どこで採れた果物も体を温める。",
+          "涼しい地方で採れる物に体を温める物はない。",
+          "主食になっている食べ物は全てどちらにも属さない。"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đoạn 2 nêu rõ: <strong>「タマネギ、ジャガイモのように地下で作られる物は温める。」</strong> → Đồ mọc dưới đất hầu hết làm ấm cơ thể (Đáp án 1).<br/>• 2 sai: Trái cây vùng nóng làm mát cơ thể.<br/>• 3 sai: Vùng lạnh làm ấm cơ thể.<br/>• 4 sai: Nêu ví dụ cụ thể gạo, ngô, lúa mạch, đậu nành chứ không khẳng định 'tất cả'."
+      },
+      {
+        "q": "問3 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 3: Nội dung nào khớp với bài văn?",
+        "options": [
+          "このことを知っている人は病気にならない。",
+          "食べ物で体が温まったり冷えたりする。",
+          "季節の物を食べている人は健康でいられる。",
+          "体を冷やす果物は食べない方がいい。"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ý chính xuyên suốt toàn bài là có những thực phẩm giúp làm ấm và những thực phẩm làm mát/lạnh cơ thể (Đáp án 2)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "葉物",
+        "hira": "はもの",
+        "hv": "DIỆP VẬT",
+        "meaning": "rau ăn lá"
+      },
+      {
+        "word": "地上・地下",
+        "hira": "ちじょう・ちか",
+        "hv": "ĐỊA THƯỢNG・ĐỊA HẠ",
+        "meaning": "trên mặt đất / dưới mặt đất"
+      },
+      {
+        "word": "塩分",
+        "hira": "えんぶん",
+        "hv": "DIÊM PHÂN",
+        "meaning": "lượng muối"
+      },
+      {
+        "word": "主食",
+        "hira": "しゅしょく",
+        "hv": "CHỦ THỰC",
+        "meaning": "lương thực chính"
+      },
+      {
+        "word": "健康維持",
+        "hira": "けんこういじ",
+        "hv": "KIỆN KHANG DUY TRÌ",
+        "meaning": "duy trì sức khỏe"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "問題8 (Bài 8)",
+    "source": "Dokkai Mondai 55+ N2 — 問題II (trang 34–35)",
+    "docType": "Trung văn (中文)",
+    "paragraphs": [
+      {
+        "jp": "国際化時代になって外国に語学留学する人が増えてきました。語学留学は単にその国の言葉を学ぶことだけではなく人々の生活や習慣を知ることにもなります。あなたが出会った人にとってあなたが初めて出会う韓国人かもしれません。あなたの行動があなたの国の人に対する印象を決めてしまうでしょう。あなたがキムさんでもキムさんではなく韓国人と見なされるでしょう。よい行いをすれば韓国や韓国人の評判がよくなり、悪い場合は悪く言われるのです。大げさに言うとあなたは韓国人の代表になっているのです。",
+        "vi": "Bước sang thời đại toàn cầu hóa, số người đi du học ngôn ngữ ở nước ngoài ngày càng tăng. Du học ngôn ngữ không đơn thuần chỉ là học ngôn ngữ của nước đó mà còn là tìm hiểu đời sống và phong tục của người dân. Với người mà bạn gặp, có thể bạn là người Hàn Quốc đầu tiên họ từng gặp. Hành động của bạn sẽ quyết định ấn tượng của họ về người dân nước bạn. Dù bạn là anh/chị Kim, người ta vẫn xem bạn là 'người Hàn Quốc' chứ không phải cá nhân Kim. Nếu bạn làm điều tốt, danh tiếng của Hàn Quốc và người Hàn sẽ tốt lên; nếu làm điều xấu sẽ bị nói xấu. Nói quá lên một chút thì bạn đang trở thành đại diện cho người Hàn Quốc."
+      },
+      {
+        "jp": "一方あなたも出会った人によってその国の人全員を評価してしまうでしょう。運良くいい人に出会えばその国の人はこんなに親切なのだと思い、運悪く意地悪な人に会えばひどい人たちなのだと思ってしまう。それは自然なことです。しかし実際には平均的韓国人あるいは平均的○○人という人はいなくて、キムさんあるいは日本人なら山田さん、イギリス人ならスミスさんという人がいるだけです。長くそこで暮らしているうちにあなたはきっとそれに気がつくでしょう。自分の国と同じようにいい人もいれば悪い人もいるとわかるでしょう。しかし、特別な場合を除いて多くの外国人と知り合うことはめったにありませんから<u>①あなたが与えた印象が固定化してしまう</u>恐れがあります。ですから海外ではよく考えて行動しなければなりません。",
+        "vi": "Mặt khác, chính bạn cũng sẽ đánh giá toàn bộ người dân nước đó thông qua người bạn gặp. May mắn gặp người tốt thì nghĩ người nước đó sao mà tốt bụng thế; không may gặp kẻ xấu tính thì lại nghĩ họ là những kẻ tồi tệ. Đó là điều tự nhiên. Nhưng thực tế không hề có cái gọi là 'người Hàn Quốc trung bình' hay 'người ○○ trung bình', mà chỉ có anh Kim, hay nếu là người Nhật thì anh Yamada, người Anh thì anh Smith mà thôi. Sống ở đó lâu dần chắc chắn bạn sẽ nhận ra điều đó, sẽ hiểu rằng cũng giống nước mình thôi, có người tốt và có người xấu. Tuy nhiên, trừ những trường hợp đặc biệt ra thì người ta hiếm khi quen biết nhiều người nước ngoài, nên có nguy cơ ① ấn tượng mà bạn tạo ra sẽ bị cố định hóa. Vì vậy ở nước ngoài bạn phải suy nghĩ kỹ trước khi hành động."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 著者は語学留学することはどんなことだと言っているか。",
+        "q_vi": "Câu 1: Tác giả nói du học ngôn ngữ là việc như thế nào?",
+        "options": [
+          "国の代表になること",
+          "言葉と同時に生活や習慣も学ぶこと",
+          "その国の人と知り合って友達になること",
+          "自分が評価されること"
+        ],
+        "correctIndex": 1,
+        "explanation": "Đoạn 1 viết rõ: <strong>「語学留学は単にその国の言葉を学ぶことだけではなく人々の生活や習慣を知ることにもなります。」</strong> → Học ngôn ngữ đồng thời tìm hiểu đời sống, phong tục (Đáp án 2)."
+      },
+      {
+        "q": "問2 ①あなたが与えた印象が固定化してしまうとはどういうことか。",
+        "q_vi": "Câu 2: ① 'Ấn tượng bạn tạo ra bị cố định hóa' nghĩa là gì?",
+        "options": [
+          "あなたの国の人に対する印象が決まってしまうこと",
+          "日本人に対する印象が変わらないこと",
+          "受けた印象でイメージが変わること",
+          "あなたに対するイメージが変わらないこと"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đoạn 1 giải thích: hành động của bạn quyết định ấn tượng về cả dân tộc nước bạn (あなたの行動があなたの国の人に対する印象を決めてしまう) → Ấn tượng đó trở nên cố định, khó thay đổi (Đáp án 1)."
+      },
+      {
+        "q": "問3 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 3: Nội dung nào khớp với bài văn?",
+        "options": [
+          "日本ではキムさんという個人の存在は認められていない。",
+          "長く生活しないとその国の人の良さはわからない。",
+          "いろいろな人に会わなければその国の人のイメージを間違えてしまう。",
+          "出会った人によってその国の人全体の印象を決めやすい。"
+        ],
+        "correctIndex": 3,
+        "explanation": "Cả đoạn 1 và đoạn 2 đều nhấn mạnh tâm lý tự nhiên của con người: dễ đánh giá toàn bộ người dân một nước thông qua một vài cá nhân mình gặp (Đáp án 4)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "国際化",
+        "hira": "こくさいか",
+        "hv": "QUỐC TẾ HÓA",
+        "meaning": "toàn cầu hóa, quốc tế hóa"
+      },
+      {
+        "word": "見なす",
+        "hira": "みなす",
+        "hv": "KIẾN",
+        "meaning": "xem như là, coi là"
+      },
+      {
+        "word": "評判",
+        "hira": "ひょうばん",
+        "hv": "BÌNH PHÁN",
+        "meaning": "danh tiếng, tiếng tăm"
+      },
+      {
+        "word": "大げさに",
+        "hira": "おおげさに",
+        "hv": "ĐẠI",
+        "meaning": "nói quá lên, phóng đại"
+      },
+      {
+        "word": "意地悪な",
+        "hira": "いじわるな",
+        "hv": "Ý ĐỊA ÁC",
+        "meaning": "xấu tính, ác ý"
+      },
+      {
+        "word": "固定化する",
+        "hira": "こていかする",
+        "hv": "CỐ ĐỊNH HÓA",
+        "meaning": "trở nên cố định, đóng khung"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 18;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(15, Math.min(26, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false; currentIdx = idx; showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) { selectExercise(data.length - 1); return; }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) { selectExercise(next); }
+      else if (next === data.length && dir === 1) { showFinishScreen(); }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0; let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (selectedMap[`${pIdx}-${qIdx}`] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() { selectedMap = {}; selectExercise(0); }
+
+    function resetCurrent() {
+      data[currentIdx].questions.forEach((_, qIdx) => { delete selectedMap[`${currentIdx}-${qIdx}`]; });
+      showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function pickOption(qIdx, optIdx) { selectedMap[`${currentIdx}-${qIdx}`] = optIdx; render(); }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      document.getElementById('navTabs').innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const paragraphsHtml = item.paragraphs.map(p => `
+        <div class="paragraph-block">
+          <div class="jp-text">${p.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${p.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})"><span class="opt-num">${optIdx + 1}</span><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}"><strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr><td><strong>${v.word}</strong></td><td>${v.hira}</td><td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td><td>${v.meaning}</td></tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="passage-card">
+          <div class="passage-meta">
+            <span class="badge">${item.docType} • ${item.title}</span>
+            <span class="source-text">${item.source}</span>
+          </div>
+          ${paragraphsHtml}
+          ${notesHtml}
+        </div>
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}</button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}</button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}</button>
+        </div>
+        ${questionsHtml}
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead><tr><th>Từ vựng</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
